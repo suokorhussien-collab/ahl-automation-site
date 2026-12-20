@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AHL GO · Abonnement White-Label &amp; CRM Cabinet</title>
+  <meta name="description" content="Portail client marque blanche et CRM Cabinet AHL GO : gagnez 8 à 12h par semaine. Formules Essentiel (sans CRM), Pro + CRM Cabinet, ou Chaîne Multi-Agences. 100% RGPD local." />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --muted: #475569;
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --primary-soft: #EFF6FF;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --danger: #DC2626;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 10px 26px rgba(15, 23, 42, 0.04);
+      --shadow-pop: 0 4px 12px rgba(37, 99, 235, 0.12), 0 16px 36px rgba(37, 99, 235, 0.10);
+      --radius: 16px;
+    }
+    html[data-theme="dark"] {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-2: #172033;
+      --border: #1F2937;
+      --border-strong: #334155;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --primary: #3B82F6;
+      --primary-hover: #2563EB;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --danger: #F87171;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --shadow-pop: 0 14px 40px rgba(37, 99, 235, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; width: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
+      min-height: 100dvh;
+      width: 100%;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Topbar */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+    }
+    .topbar-inner {
+      width: 100%;
+      padding: 14px clamp(20px, 3vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #1E40AF);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.98rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+    .brand-tag {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(37, 99, 235, 0.22);
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-link:hover { background: var(--surface-2); color: var(--text); }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-toggle button.active { background: var(--primary); color: #fff; }
+
+    /* Container */
+    .container {
+      width: 100%;
+      padding: 24px clamp(16px, 3vw, 48px) 48px;
+    }
+
+    /* Stepper */
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .step {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .step.active {
+      background: var(--primary-soft);
+      border-color: rgba(37, 99, 235, 0.4);
+      color: var(--primary);
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .step.active .step-num { background: var(--primary); color: #fff; }
+    .step-sep { width: 28px; height: 1px; background: var(--border-strong); }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      max-width: 960px;
+      margin: 0 auto 28px;
+    }
+    .roi-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(5, 150, 105, 0.28);
+      color: var(--emerald);
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* 3-Tier Pricing Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+      margin-bottom: 32px;
+    }
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .plan-card.popular {
+      border: 2px solid var(--primary);
+      box-shadow: var(--shadow-pop);
+      position: relative;
+    }
+    .plan-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .tier-chip {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .chip-tpe { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border-strong); }
+    .chip-pme { background: var(--primary-soft); color: var(--primary); border: 1px solid rgba(37, 99, 235, 0.3); }
+    .chip-chaine { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(217, 119, 6, 0.3); }
+    .popular-badge {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      white-space: nowrap;
+    }
+    .plan-card h2 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .plan-desc {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      min-height: 46px;
+    }
+    .price-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .plan-card.popular .price-box {
+      background: var(--primary-soft);
+      border-color: rgba(37, 99, 235, 0.25);
+    }
+    .price-main {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .price-amount {
+      font-size: 2.15rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+    .price-period { font-size: 15px; font-weight: 600; color: var(--muted); }
+    .price-setup { font-size: 14px; color: var(--muted); margin-top: 4px; }
+    .price-setup strong { color: var(--text); }
+
+    .crm-callout {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+    .crm-no { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+    .crm-yes { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(5, 150, 105, 0.3); }
+    .crm-multi { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(217, 119, 6, 0.3); }
+
+    .features {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      margin-bottom: 22px;
+      flex: 1;
+    }
+    .features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .features li.muted-feat { color: var(--muted); }
+    .ic-ok { width: 19px; height: 19px; flex-shrink: 0; margin-top: 2px; color: var(--emerald); }
+    .ic-no { width: 19px; height: 19px; flex-shrink: 0; margin-top: 2px; color: var(--muted); }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 15.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border: 1.5px solid transparent;
+      text-align: center;
+    }
+    .cta-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+    }
+    .cta-primary:hover { background: var(--primary-hover); }
+    .cta-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .cta-secondary:hover { border-color: var(--primary); color: var(--primary); }
+    .cta-dark {
+      background: var(--text);
+      color: var(--bg);
+    }
+    .cta-dark:hover { opacity: 0.9; }
+
+    /* Comparison Table */
+    .compare-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .compare-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .compare-head h3 { font-size: 1.2rem; font-weight: 800; }
+    .compare-head span { font-size: 14px; color: var(--muted); }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 15px;
+    }
+    .compare-table th, .compare-table td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .compare-table th {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--muted);
+      background: var(--surface-2);
+    }
+    .compare-table th.col-pro, .compare-table td.col-pro {
+      background: var(--primary-soft);
+      font-weight: 700;
+    }
+    .compare-table th.col-pro { color: var(--primary); }
+    .tag-yes { color: var(--emerald); font-weight: 700; }
+    .tag-no { color: var(--muted); }
+
+    /* Trust Strip */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .trust-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .trust-ic {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .trust-title { font-size: 14.5px; font-weight: 700; color: var(--text); }
+    .trust-sub { font-size: 13.5px; color: var(--muted); }
+
+    .bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .demo-link { color: var(--primary); font-weight: 700; }
+    .demo-link:hover { text-decoration: underline; }
+
+    @media (max-width: 1100px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+      .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .topbar { position: static; }
+      .topbar-inner { padding: 12px 16px; }
+      .brand-tag { display: none; }
+      .container { padding: 18px 14px 36px; }
+      .step-sep { display: none; }
+      .trust-strip { grid-template-columns: 1fr; }
+      .compare-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="subscribe.html" class="brand">
+        <span class="brand-mark">AG</span>
+        <span>AHL GO</span>
+        <span class="brand-tag" data-fr="Plateforme Cabinet &amp; CRM" data-en="Firm Portal &amp; CRM">Plateforme Cabinet &amp; CRM</span>
+      </a>
+      <div class="top-right">
+        <a href="demo.html" class="nav-link" data-fr="Démo (45s)" data-en="Demo (45s)">Démo (45s)</a>
+        <a href="portal-app.html" class="nav-link" data-fr="Aperçu Portail" data-en="Portal Preview">Aperçu Portail</a>
+        <button type="button" id="theme-toggle" class="theme-btn" aria-label="Changer le thème">🌙 <span data-fr="Sombre" data-en="Dark">Sombre</span></button>
+        <div class="lang-toggle" role="group" aria-label="Langue">
+          <button type="button" id="btn-fr" class="active">FR</button>
+          <button type="button" id="btn-en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="stepper" aria-label="Étapes d'activation">
+      <div class="step active">
+        <span class="step-num">1</span>
+        <span data-fr="1. Formule" data-en="1. Plan">1. Formule</span>
+      </div>
+      <div class="step-sep"></div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <span data-fr="2. Configuration Cabinet" data-en="2. Firm Setup">2. Configuration Cabinet</span>
+      </div>
+      <div class="step-sep"></div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <span data-fr="3. Portail &amp; CRM Live" data-en="3. Live Portal &amp; CRM">3. Portail &amp; CRM Live</span>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="roi-pill">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span data-fr="Gagnez 8 à 12 heures par semaine en quelques minutes · 100 % RGPD local" data-en="Save 8 to 12 hours per week in minutes · 100% local GDPR">Gagnez 8 à 12 heures par semaine en quelques minutes · 100 % RGPD local</span>
+      </div>
+      <h1 data-fr="Choisissez votre formule : Portail Essentiel ou Suite Complète avec CRM Cabinet" data-en="Choose your tier: Essential Portal or Full Suite with Integrated Firm CRM">Choisissez votre formule : Portail Essentiel ou Suite Complète avec CRM Cabinet</h1>
+      <p data-fr="Comparez clairement nos offres avec ou sans module CRM Cabinet. Déployez votre espace marque blanche en moins de 24h pour vos clients TPE, PME ou réseaux multi-agences." data-en="Clearly compare plans without CRM vs with full Firm CRM. Deploy your branded white-label workspace in under 24h for solo practices, SMEs, or multi-branch groups.">Comparez clairement nos offres avec ou sans module CRM Cabinet. Déployez votre espace marque blanche en moins de 24h pour vos clients TPE, PME ou réseaux multi-agences.</p>
+    </section>
+
+    <section class="pricing-grid" aria-label="Formules AHL GO">
+      <!-- Formule 1: Essentiel (Sans CRM) -->
+      <article class="plan-card">
+        <div class="plan-top">
+          <span class="tier-chip chip-tpe" data-fr="TPE / Indépendant" data-en="Micro / Solo">TPE / Indépendant</span>
+        </div>
+        <h2 data-fr="Essentiel · Portail &amp; Excel" data-en="Essential · Portal &amp; Excel">Essentiel · Portail &amp; Excel</h2>
+        <p class="plan-desc" data-fr="Idéal pour cabinets solo et indépendants cherchant le pilotage TVA &amp; Trésorerie sans CRM." data-en="Ideal for solo practices wanting branded VAT &amp; Cashflow tracking without CRM.">Idéal pour cabinets solo et indépendants cherchant le pilotage TVA &amp; Trésorerie sans CRM.</p>
+        <div class="price-box">
+          <div class="price-main">
+            <span class="price-amount">149 €</span>
+            <span class="price-period" data-fr="/ mois (sans engagement)" data-en="/ month (no lock-in)">/ mois (sans engagement)</span>
+          </div>
+          <div class="price-setup" data-fr="+ 490 € frais de mise en service unique" data-en="+ €490 one-time setup fee">+ <strong>490 €</strong> frais de mise en service unique</div>
+        </div>
+        <div class="crm-callout crm-no" data-fr="Sans module CRM Cabinet" data-en="Without Firm CRM module">Sans module CRM Cabinet</div>
+        <ul class="features">
+          <li>
+            <svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-fr="1 Portail White-Label (nom, logo, couleurs)" data-en="1 White-Label Portal (name, logo, colors)">1 Portail White-Label (nom, logo, couleurs)</span>
+          </li>
+          <li>
+            <svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-fr="Pack Excel Pro FR (179 formules vérifiées, 0 erreur)" data-en="FR Excel Pro Pack (179 audited formulas, 0 errors)">Pack Excel Pro FR (179 formules vérifiées, 0 erreur)</span>
+          </li>
+          <li>
+            <svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-fr="Traitement 100 % local RGPD &amp; Support VIP < 4h" data-en="100% local GDPR processing &amp; VIP Support < 4h">Traitement 100 % local RGPD &amp; Support VIP &lt; 4h</span>
+          </li>
+          <li class="muted-feat">
+            <svg class="ic-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <span data-fr="Module CRM Cabinet (dossiers, échéances TVA, pipeline)" data-en="Firm CRM Module (clients, VAT deadlines, pipeline)">Module CRM Cabinet (dossiers, échéances TVA, pipeline)</span>
+          </li>
+        </ul>
+        <a href="onboarding.html?plan=tpe" class="cta-btn cta-secondary" data-stripe-checkout="PENDING_LIVE_LINK_TPE" data-fr="Choisir Essentiel (Sans CRM) →" data-en="Select Essential (No CRM) →">Choisir Essentiel (Sans CRM) →</a>
+      </article>
+
+      <!-- Formule 2: Pro + CRM Cabinet (Popular) -->
+      <article class="plan-card popular">
+        <div class="plan-top">
+          <span class="tier-chip chip-pme" data-fr="PME / Cabinet Croissance" data-en="SME / Growth Firm">PME / Cabinet Croissance</span>
+          <span class="popular-badge" data-fr="Le plus populaire · Recommandé" data-en="Most Popular · Recommended">Le plus populaire · Recommandé</span>
+        </div>
+        <h2 data-fr="Pro · Portail + CRM Cabinet" data-en="Pro · Portal + Firm CRM">Pro · Portail + CRM Cabinet</h2>
+        <p class="plan-desc" data-fr="La suite complète pour piloter vos clients, vos échéances TVA/Bilan et vos honoraires au même endroit." data-en="The complete suite to manage clients, VAT/closing deadlines, and recurring fees in one workspace.">La suite complète pour piloter vos clients, vos échéances TVA/Bilan et vos honoraires au même endroit.</p>
+        <div class="price-box">
+          <div class="price-main">
+            <span class="price-amount">299 €</span>
+            <span class="price-period" data-fr="/ mois (sans engagement)" data-en="/ month (no lock-in)">/ mois (sans engagement)</span>
+          </div>
+          <div class="price-setup" data-fr="+ 990 € mise en service &amp; onboarding prioritaire" data-en="+ €990 priority setup &amp; onboarding">+ <strong>990 €</strong> mise en service &amp; onboarding prioritaire</div>
+        </div>
+        <div class="crm-callout crm-yes" data-fr="✓ CRM Cabinet complet intégré" data-en="✓ Full Firm CRM Included">✓ CRM Cabinet complet intégré</div>
+        <ul class="features">
+          <li>
+            <svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-fr="Tout Essentiel (Portail TVA + Pack Excel 179 formules)" data-en="Everything in Essential (VAT Portal + 179-formula Excel)">Tout Essentiel (Portail TVA + Pack Excel 179 formules)</span>
+          </li>
+          <li>
+            <svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-fr="CRM Cabinet intégré : dossiers, échéances TVA/Bilan, pipeline &amp; export CSV" data-en="Built-in Firm CRM: client files, VAT deadlines, pipeline &amp; CSV export">CRM Cabinet intégré : dossiers, échéances TVA/Bilan, pipeline &amp; export CSV</span>
+          </li>
+          <li>
+            <svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-fr="Jusqu'à 5 utilisateurs / espaces collaborateurs inclus" data-en="Up to 5 team users / workspaces included">Jusqu'à 5 utilisateurs / espaces collaborateurs inclus</span>
+          </li>
+          <li>
+            <svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-fr="Onboarding prioritaire < 24h &amp; Support VIP < 2h" data-en="Priority < 24h onboarding &amp; VIP Support < 2h">Onboarding prioritaire &lt; 24h &amp; Support VIP &lt; 2h</span>
+          </li>
+        </ul>
+        <a href="onboarding.html?plan=pme" class="cta-btn cta-primary" data-stripe-checkout="PENDING_LIVE_LINK_PME" data-fr="Activer Pro + CRM Cabinet →" data-en="Activate Pro + Firm CRM →">Activer Pro + CRM Cabinet →</a>
+      </article>
+
+      <!-- Formule 3: Chaîne / Multi-Agences -->
+      <article class="plan-card">
+        <div class="plan-top">
+          <span class="tier-chip chip-chaine" data-fr="Chaîne / Multi-Agences" data-en="Chain / Multi-Branch">Chaîne / Multi-Agences</span>
+        </div>
+        <h2 data-fr="Full Suite &amp; Sur-Mesure" data-en="Full Suite &amp; Enterprise">Full Suite &amp; Sur-Mesure</h2>
+        <p class="plan-desc" data-fr="Pour groupes multi-cabinets, réseaux d'agences et PME multi-filiales exigeant des automatisations dédiées." data-en="For multi-office firms, branch networks, and groups requiring custom workflows and integrations.">Pour groupes multi-cabinets, réseaux d'agences et PME multi-filiales exigeant des automatisations dédiées.</p>
+        <div class="price-box">
+          <div class="price-main">
+            <span class="price-amount" data-fr="Sur devis" data-en="Custom">Sur devis</span>
+            <span class="price-period" data-fr="dès 590 € / mois" data-en="from €590 / mo">dès 590 € / mois</span>
+          </div>
+          <div class="price-setup" data-fr="À partir de 3 000 € de déploiement sur mesure" data-en="Starting at €3,000 custom deployment">À partir de <strong>3 000 €</strong> de déploiement sur mesure</div>
+        </div>
+        <div class="crm-callout crm-multi" data-fr="★ CRM Multi-Agences + Automatisations" data-en="★ Multi-Branch CRM + Automations">★ CRM Multi-Agences + Automatisations</div>
+        <ul class="features">
+          <li>
+            <svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-fr="Multi-cabinets, filiales &amp; utilisateurs illimités" data-en="Unlimited branches, entities &amp; users">Multi-cabinets, filiales &amp; utilisateurs illimités</span>
+          </li>
+          <li>
+            <svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-fr="CRM Multi-Agences consolidé &amp; droits par équipe" data-en="Consolidated Multi-Branch CRM &amp; team roles">CRM Multi-Agences consolidé &amp; droits par équipe</span>
+          </li>
+          <li>
+            <svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-fr="Automatisations n8n &amp; Assistant Vocal IA sur-mesure" data-en="Custom n8n Automations &amp; AI Voice Assistant">Automatisations n8n &amp; Assistant Vocal IA sur-mesure</span>
+          </li>
+          <li>
+            <svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-fr="Intégrations ERP (Pennylane, Sage, Cegid) &amp; SLA dédié" data-en="ERP Integrations (Pennylane, Sage, Cegid) &amp; Dedicated SLA">Intégrations ERP (Pennylane, Sage, Cegid) &amp; SLA dédié</span>
+          </li>
+        </ul>
+        <a href="onboarding.html?plan=chaine" class="cta-btn cta-dark" data-stripe-checkout="PENDING_LIVE_LINK_CHAINE" data-fr="Configurer mon Projet Multi-Agences →" data-en="Configure Multi-Branch Project →">Configurer mon Projet Multi-Agences →</a>
+      </article>
+    </section>
+
+    <!-- Side-by-side comparison table -->
+    <section class="compare-card" aria-label="Comparatif des formules">
+      <div class="compare-head">
+        <h3 data-fr="Comparatif détaillé : Sans CRM vs Avec CRM Cabinet" data-en="Side-by-Side Comparison: Without CRM vs With Firm CRM">Comparatif détaillé : Sans CRM vs Avec CRM Cabinet</h3>
+        <span data-fr="Tarification transparente en EUR · Évolutif à tout moment" data-en="Transparent EUR pricing · Upgrade anytime">Tarification transparente en EUR · Évolutif à tout moment</span>
+      </div>
+      <div class="table-scroll">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th data-fr="Fonctionnalité" data-en="Feature">Fonctionnalité</th>
+              <th data-fr="Essentiel (149 €/mois)" data-en="Essential (€149/mo)">Essentiel (149 €/mois)</th>
+              <th class="col-pro" data-fr="Pro + CRM (299 €/mois)" data-en="Pro + CRM (€299/mo)">Pro + CRM (299 €/mois)</th>
+              <th data-fr="Multi-Agences (Sur devis)" data-en="Multi-Branch (Custom)">Multi-Agences (Sur devis)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-fr="Portail TVA &amp; Trésorerie (100 % RGPD local)" data-en="VAT &amp; Cashflow Portal (100% local GDPR)">Portail TVA &amp; Trésorerie (100 % RGPD local)</td>
+              <td><span class="tag-yes">✓</span> <span data-fr="Inclus" data-en="Included">Inclus</span></td>
+              <td class="col-pro"><span class="tag-yes">✓</span> <span data-fr="Inclus" data-en="Included">Inclus</span></td>
+              <td><span class="tag-yes">✓</span> <span data-fr="Multi-entités" data-en="Multi-entity">Multi-entités</span></td>
+            </tr>
+            <tr>
+              <td data-fr="Pack Excel Pro FR (179 formules vérifiées)" data-en="FR Excel Pro Pack (179 audited formulas)">Pack Excel Pro FR (179 formules vérifiées)</td>
+              <td><span class="tag-yes">✓</span> <span data-fr="Inclus" data-en="Included">Inclus</span></td>
+              <td class="col-pro"><span class="tag-yes">✓</span> <span data-fr="Inclus" data-en="Included">Inclus</span></td>
+              <td><span class="tag-yes">✓</span> <span data-fr="Personnalisé" data-en="Customized">Personnalisé</span></td>
+            </tr>
+            <tr>
+              <td data-fr="CRM Cabinet intégré (Clients, TVA, Pipeline, CSV)" data-en="Integrated Firm CRM (Clients, VAT, Pipeline, CSV)">CRM Cabinet intégré (Clients, TVA, Pipeline, CSV)</td>
+              <td><span class="tag-no" data-fr="— Non inclus" data-en="— Not included">— Non inclus</span></td>
+              <td class="col-pro"><span class="tag-yes">✓</span> <span data-fr="Complet inclus" data-en="Full CRM included">Complet inclus</span></td>
+              <td><span class="tag-yes">✓</span> <span data-fr="CRM Multi-Agences" data-en="Multi-Branch CRM">CRM Multi-Agences</span></td>
+            </tr>
+            <tr>
+              <td data-fr="Utilisateurs / Espaces inclus" data-en="Included Users / Workspaces">Utilisateurs / Espaces inclus</td>
+              <td data-fr="1 espace" data-en="1 workspace">1 espace</td>
+              <td class="col-pro" data-fr="Jusqu'à 5 utilisateurs" data-en="Up to 5 users">Jusqu'à 5 utilisateurs</td>
+              <td data-fr="Illimité" data-en="Unlimited">Illimité</td>
+            </tr>
+            <tr>
+              <td data-fr="Support VIP SLA" data-en="VIP Support SLA">Support VIP SLA</td>
+              <td data-fr="< 4h ouvrées" data-en="< 4h business hours">&lt; 4h ouvrées</td>
+              <td class="col-pro" data-fr="< 2h ouvrées (Prioritaire)" data-en="< 2h business hours (Priority)">&lt; 2h ouvrées (Prioritaire)</td>
+              <td data-fr="Accompagnement dédié" data-en="Dedicated SLA">Accompagnement dédié</td>
+            </tr>
+            <tr>
+              <td data-fr="Automatisations n8n &amp; Assistant Vocal IA" data-en="n8n Automations &amp; AI Voice Assistant">Automatisations n8n &amp; Assistant Vocal IA</td>
+              <td class="tag-no" data-fr="Option Phase 2" data-en="Phase 2 Add-on">Option Phase 2</td>
+              <td class="col-pro" data-fr="Accès prioritaire Phase 2" data-en="Phase 2 Priority Access">Accès prioritaire Phase 2</td>
+              <td><span class="tag-yes">✓</span> <span data-fr="Sur-mesure inclus" data-en="Custom included">Sur-mesure inclus</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Garanties AHL GO">
+      <div class="trust-item">
+        <div class="trust-ic">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div>
+          <div class="trust-title" data-fr="100 % RGPD Local" data-en="100% Local GDPR">100 % RGPD Local</div>
+          <div class="trust-sub" data-fr="Zéro transfert de relevés tiers" data-en="Zero third-party uploads">Zéro transfert de relevés tiers</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-ic" style="background:var(--emerald-soft);color:var(--emerald);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <div>
+          <div class="trust-title" data-fr="8 à 12h gagnées / sem." data-en="8–12h saved / week">8 à 12h gagnées / sem.</div>
+          <div class="trust-sub" data-fr="Déploiement clé en main < 24h" data-en="Turnkey deployment < 24h">Déploiement clé en main &lt; 24h</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-ic" style="background:var(--amber-soft);color:var(--amber);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <div class="trust-title" data-fr="Support VIP < 2h / < 4h" data-en="VIP Support < 2h / < 4h">Support VIP &lt; 2h / &lt; 4h</div>
+          <div class="trust-sub" data-fr="Équipe technique directe FR/EN" data-en="Direct technical team FR/EN">Équipe technique directe FR/EN</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-ic">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div>
+          <div class="trust-title" data-fr="100 % Marque Blanche" data-en="100% White-Label">100 % Marque Blanche</div>
+          <div class="trust-sub" data-fr="Votre logo, vos couleurs, vos clients" data-en="Your logo, colors &amp; clients">Votre logo, vos couleurs, vos clients</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bottom-bar">
+      <span>© 2026 AHL GO · Plateforme White-Label &amp; CRM Cabinet (EUR €)</span>
+      <a href="demo.html" class="demo-link" data-fr="← Voir la présentation vidéo technique (45s)" data-en="← Watch the 45s technical walkthrough">← Voir la présentation vidéo technique (45s)</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btnFr = document.getElementById("btn-fr");
+      const btnEn = document.getElementById("btn-en");
+      const themeBtn = document.getElementById("theme-toggle");
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          root.setAttribute("data-theme", "dark");
+          themeBtn.innerHTML = '☀️ <span data-fr="Clair" data-en="Light">' + (root.lang === "en" ? "Light" : "Clair") + '</span>';
+        } else {
+          root.removeAttribute("data-theme");
+          themeBtn.innerHTML = '🌙 <span data-fr="Sombre" data-en="Dark">' + (root.lang === "en" ? "Dark" : "Sombre") + '</span>';
+        }
+        localStorage.setItem("ahl_go_theme", theme);
+      }
+
+      function applyLang(lang) {
+        root.lang = lang;
+        localStorage.setItem("ahl_go_lang", lang);
+        document.querySelectorAll("[data-fr][data-en]").forEach(function (el) {
+          el.textContent = el.getAttribute("data-" + lang);
+        });
+        btnFr.classList.toggle("active", lang === "fr");
+        btnEn.classList.toggle("active", lang === "en");
+      }
+
+      themeBtn.addEventListener("click", function () {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+      btnFr.addEventListener("click", function () { applyLang("fr"); });
+      btnEn.addEventListener("click", function () { applyLang("en"); });
+
+      applyTheme(localStorage.getItem("ahl_go_theme") || "light");
+      applyLang(localStorage.getItem("ahl_go_lang") || "fr");
+    })();
+  </script>
+</body>
+</html>

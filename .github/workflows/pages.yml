@@ -13,6 +13,8 @@ jobs:
       - run: |
           mkdir -p out
           cp *.html styles.css og-card.svg sitemap.xml robots.txt llms.txt _headers .nojekyll out/
+          mkdir -p out/downloads
+          for f in downloads/*.b64; do base64 -d "$f" > "out/${f%.b64}"; done
           cd out
           git init -b gh-pages
           git add -A

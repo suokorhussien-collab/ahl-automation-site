@@ -1,0 +1,1000 @@
+[... earlier output omitted: 203 lines, 7780 characters dropped from the start ...]
+      font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+    }
+    .lang-toggle button.active { background: var(--brand-accent); color: #fff; }
+
+    .workspace { padding: 24px 28px 44px; width: 100%; max-width: none; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Data Bar */
+    .data-bar {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 20px; display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 20px; box-shadow: var(--shadow);
+    }
+    .data-status { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--muted); }
+    .dot-amber { width: 10px; height: 10px; border-radius: 50%; background: var(--amber); flex-shrink: 0; }
+    .dot-green { width: 10px; height: 10px; border-radius: 50%; background: var(--emerald); flex-shrink: 0; }
+    .data-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 9px 16px; border-radius: 10px;
+      font-size: 14.5px; font-weight: 700; cursor: pointer; border: 1.5px solid transparent;
+      transition: all 0.14s;
+    }
+    .btn-accent { background: var(--brand-accent); color: #fff; }
+    .btn-accent:hover { filter: brightness(1.06); }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-emerald:hover { filter: brightness(1.06); }
+    .btn-ghost { background: var(--surface); border-color: var(--border-strong); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--brand-accent); color: var(--brand-accent); }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13.5px; border-radius: 8px; }
+
+    /* KPIs */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px; margin-bottom: 20px;
+    }
+    .kpi-grid > * { min-width: 0; }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 20px; box-shadow: var(--shadow); border-top: 3px solid var(--border-strong);
+    }
+    .kpi-card.k-in { border-top-color: var(--emerald); }
+    .kpi-card.k-out { border-top-color: var(--danger); }
+    .kpi-card.k-net { border-top-color: var(--brand-accent); }
+    .kpi-card.k-vat { border-top-color: var(--amber); }
+    .kpi-label { font-size: 14px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    .kpi-value { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.025em; }
+    .kpi-sub { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+
+    /* Cards & Grids */
+    .dash-grid {
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 20px; align-items: start;
+    }
+    .dash-grid > * { min-width: 0; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px 22px; box-shadow: var(--shadow); min-width: 0;
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .card-head h2 { font-size: 1.12rem; font-weight: 800; }
+    .legend { display: flex; align-items: center; gap: 14px; font-size: 13.5px; color: var(--muted); flex-wrap: wrap; }
+    .leg-item { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+    .leg-dot { width: 11px; height: 11px; border-radius: 3px; }
+    .chart-wrap { width: 100%; max-width: 100%; overflow-x: auto; }
+    .chart-svg { width: 100%; height: 270px; display: block; }
+
+    /* Tables & Inputs */
+    .search-input {
+      background: var(--surface); border: 1.5px solid var(--border-strong); border-radius: 9px;
+      padding: 8px 13px; color: var(--text); font-size: 14.5px; min-height: 42px; width: 230px;
+    }
+    .search-input:focus { outline: none; border-color: var(--brand-accent); }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 540px; }
+    th {
+      text-align: left; padding: 10px 12px; color: var(--muted); font-weight: 800;
+      font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em;
+      border-bottom: 1.5px solid var(--border); background: var(--surface-2);
+    }
+    td { padding: 12px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: middle; }
+    .amt-pos { color: var(--emerald); font-weight: 800; text-align: right; white-space: nowrap; }
+    .amt-neg { color: var(--danger); font-weight: 800; text-align: right; white-space: nowrap; }
+    .cat-tag {
+      font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: var(--surface-2); color: var(--muted); white-space: nowrap;
+    }
+
+    /* CRM Specific */
+    .crm-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .filter-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .filter-pill {
+      min-height: 38px; padding: 6px 14px; border-radius: 999px;
+      border: 1.5px solid var(--border-strong); background: var(--surface);
+      color: var(--muted); font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--brand-accent); border-color: var(--brand-accent); color: #fff;
+    }
+    .crm-add-panel {
+      display: none; background: var(--surface-2); border: 1.5px solid var(--border-strong);
+      border-radius: 12px; padding: 18px; margin-bottom: 18px;
+    }
+    .crm-add-panel.open { display: block; }
+    .crm-form-grid {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px; align-items: end;
+    }
+    .crm-form-grid label { display: block; font-size: 13.5px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+    .crm-form-grid input, .crm-form-grid select {
+      width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 9px;
+      border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--text); font-size: 14.5px;
+    }
+    .st-badge {
+      display: inline-flex; align-items: center; font-size: 13px; font-weight: 800;
+      padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+    }
+    .st-actif { background: var(--emerald-soft); color: var(--emerald); }
+    .st-tva { background: var(--amber-soft); color: var(--amber); }
+    .st-prospect { background: var(--primary-soft); color: var(--brand-accent); }
+    .st-relance { background: var(--danger-soft); color: var(--danger); }
+
+    /* Excel, Support, Settings */
+    .excel-hero {
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      background: var(--emerald-soft); border: 1.5px solid rgba(5, 150, 105, 0.3);
+      border-radius: var(--radius); padding: 22px 24px; margin-bottom: 20px;
+    }
+    .sheets-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .sheet-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; box-shadow: var(--shadow);
+    }
+    .sheet-num { font-size: 13px; font-weight: 800; color: var(--emerald); text-transform: uppercase; margin-bottom: 4px; }
+    .sheet-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .sheet-card p { font-size: 14.5px; color: var(--muted); }
+
+    .support-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 20px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; min-height: 44px; background: var(--surface); border: 1.5px solid var(--border-strong);
+      border-radius: 10px; padding: 10px 13px; color: var(--text); font-size: 15px; font-family: inherit;
+    }
+    .form-group textarea { min-height: 115px; resize: vertical; }
+    .brief-pre {
+      background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 10px;
+      padding: 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13.5px; color: var(--text); white-space: pre-wrap; min-height: 200px; margin-bottom: 14px;
+    }
+
+    .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .setting-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 16px; }
+    .setting-k { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .setting-v { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .color-dot { width: 18px; height: 18px; border-radius: 5px; display: inline-block; border: 1px solid var(--border-strong); }
+
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); z-index: 45; }
+    .overlay.show { display: block; }
+
+    @media (max-width: 1400px) {
+      .dash-grid { grid-template-columns: 1fr; }
+      .crm-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .support-grid, .sheets-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed; left: -290px; top: 0; bottom: 0; width: 274px;
+        z-index: 50; transition: left 0.2s ease; box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+      }
+      .sidebar.open { left: 0; }
+      .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+      .topbar { position: static; padding: 12px 14px; flex-wrap: wrap; }
+      .status-pill { display: none; }
+      .workspace { padding: 16px 14px 36px; }
+      .kpi-grid { gap: 10px; }
+      .kpi-card { padding: 14px; }
+      .kpi-value { font-size: 1.4rem; }
+      .data-actions, .data-actions .btn, .search-input, .excel-hero .btn { width: 100%; }
+      .crm-form-grid, .settings-grid { grid-template-columns: 1fr; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="cabinet-card">
+          <div class="cabinet-logo" id="side-logo">CM</div>
+          <div class="cabinet-info">
+            <div class="cabinet-name" id="side-name">Cabinet Mercier &amp; Associés</div>
+            <span class="cabinet-plan" id="side-plan">Pro · Portail + CRM</span>
+          </div>
+        </div>
+
+        <div class="nav-section-label" data-fr="Modules Actifs" data-en="Active Modules">Modules Actifs</div>
+        <nav class="nav-list" aria-label="Navigation principale">
+          <button type="button" class="nav-btn active" data-view="dashboard">
+            <span class="nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+              <span data-fr="TVA &amp; Trésorerie" data-en="VAT &amp; Cashflow">TVA &amp; Trésorerie</span>
+            </span>
+          </button>
+          <button type="button" class="nav-btn" data-view="crm">
+            <span class="nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span data-fr="CRM Cabinet" data-en="Firm CRM">CRM Cabinet</span>
+            </span>
+            <span class="nav-pill-blue" id="nav-crm-count">5</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="excel">
+            <span class="nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+              <span data-fr="Pack Excel Pro (179)" data-en="Excel Pro Pack (179)">Pack Excel Pro (179)</span>
+            </span>
+          </button>
+          <button type="button" class="nav-btn" data-view="support">
+            <span class="nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span data-fr="Support VIP" data-en="VIP Support">Support VIP</span>
+            </span>
+            <span class="nav-pill" id="nav-sla-pill">&lt; 2h</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="settings">
+            <span class="nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span data-fr="Paramètres &amp; Marque" data-en="Brand &amp; Settings">Paramètres &amp; Marque</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="phase2-box">
+        <div class="nav-section-label" data-fr="Extensions Phase 2" data-en="Phase 2 Add-ons">Extensions Phase 2</div>
+        <div class="phase2-list">
+          <div class="phase2-item">
+            <span data-fr="Automatisations n8n" data-en="n8n Automations">Automatisations n8n</span>
+            <span class="soon-tag" data-fr="Bientôt" data-en="Soon">Bientôt</span>
+          </div>
+          <div class="phase2-item">
+            <span data-fr="Assistant Vocal IA" data-en="AI Voice Assistant">Assistant Vocal IA</span>
+            <span class="soon-tag" data-fr="Bientôt" data-en="Soon">Bientôt</span>
+          </div>
+        </div>
+        <div class="powered-foot">
+          <span>AHL GO Suite v2.0</span>
+          <a href="subscribe.html" style="color:var(--brand-accent);font-weight:700;" data-fr="Offres" data-en="Plans">Offres</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="top-left">
+          <button type="button" class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+          <div class="page-title" id="top-title" data-fr="Tableau de bord TVA &amp; Trésorerie" data-en="VAT &amp; Cashflow Dashboard">Tableau de bord TVA &amp; Trésorerie</div>
+        </div>
+        <div class="top-right">
+          <span class="status-pill" data-fr="● 100 % RGPD Local" data-en="● 100% Local GDPR">● 100 % RGPD Local</span>
+          <span class="sla-pill" id="top-sla">Support VIP &lt; 2h</span>
+          <button type="button" id="theme-toggle" class="theme-btn" aria-label="Changer le thème">🌙 <span data-fr="Sombre" data-en="Dark">Sombre</span></button>
+          <div class="lang-toggle" role="group" aria-label="Langue">
+            <button type="button" id="btn-fr" class="active">FR</button>
+            <button type="button" id="btn-en">EN</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <!-- VIEW 1: DASHBOARD -->
+        <section class="view active" id="view-dashboard">
+          <div class="data-bar">
+            <div class="data-status">
+              <span class="dot-amber" id="data-dot"></span>
+              <span id="data-banner-text" data-fr="Données de démonstration chargées — importez un relevé CSV bancaire pour vos chiffres réels (100 % local RGPD)." data-en="Demo dataset loaded — upload your bank CSV statement for live figures (100% local GDPR).">Données de démonstration chargées — importez un relevé CSV bancaire pour vos chiffres réels (100 % local RGPD).</span>
+            </div>
+            <div class="data-actions">
+              <label for="csv-upload" class="btn btn-accent">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span data-fr="Importer CSV bancaire" data-en="Upload Bank CSV">Importer CSV bancaire</span>
+              </label>
+              <input type="file" id="csv-upload" accept=".csv,text/csv" style="display:none;" />
+              <button type="button" id="btn-load-demo" class="btn btn-ghost" data-fr="Relevé de démo" data-en="Load Demo Data">Relevé de démo</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card k-in">
+              <div class="kpi-label" data-fr="Encaissements (TTC)" data-en="Cash Inflows (Gross)">Encaissements (TTC)</div>
+              <div class="kpi-value" id="kpi-in" style="color:var(--emerald);">0 €</div>
+              <div class="kpi-sub" id="kpi-in-count">0 opérations</div>
+            </div>
+            <div class="kpi-card k-out">
+              <div class="kpi-label" data-fr="Décaissements (TTC)" data-en="Cash Outflows (Gross)">Décaissements (TTC)</div>
+              <div class="kpi-value" id="kpi-out" style="color:var(--danger);">0 €</div>
+              <div class="kpi-sub" id="kpi-out-count">0 opérations</div>
+            </div>
+            <div class="kpi-card k-net">
+              <div class="kpi-label" data-fr="Solde Net de Période" data-en="Net Period Cashflow">Solde Net de Période</div>
+              <div class="kpi-value" id="kpi-net">0 €</div>
+              <div class="kpi-sub" id="kpi-margin">Marge nette : 0 %</div>
+            </div>
+            <div class="kpi-card k-vat">
+              <div class="kpi-label" data-fr="TVA Estimée (20 %)" data-en="Estimated VAT (20%)">TVA Estimée (20 %)</div>
+              <div class="kpi-value" id="kpi-vat" style="color:var(--amber);">0 €</div>
+              <div class="kpi-sub" data-fr="Provision indicative" data-en="Indicative provision">Provision indicative</div>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="card">
+              <div class="card-head">
+                <h2 data-fr="Flux Mensuels de Trésorerie" data-en="Monthly Cashflow Overview">Flux Mensuels de Trésorerie</h2>
+                <div class="legend">
+                  <span class="leg-item"><span class="leg-dot" style="background:var(--emerald);"></span><span data-fr="Encaissements" data-en="Inflows">Encaissements</span></span>
+                  <span class="leg-item"><span class="leg-dot" style="background:var(--danger);"></span><span data-fr="Décaissements" data-en="Outflows">Décaissements</span></span>
+                </div>
+              </div>
+              <div class="chart-wrap">
+                <svg id="cashflow-svg" class="chart-svg" viewBox="0 0 560 250" role="img" aria-label="Graphique de trésorerie mensuelle"></svg>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2 data-fr="Dernières Écritures" data-en="Recent Transactions">Dernières Écritures</h2>
+                <input type="text" id="tx-search" class="search-input" placeholder="Filtrer libellé..." />
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-fr="Date" data-en="Date">Date</th>
+                      <th data-fr="Libellé" data-en="Description">Libellé</th>
+                      <th data-fr="Catégorie" data-en="Category">Catégorie</th>
+                      <th style="text-align:right;" data-fr="Montant" data-en="Amount">Montant</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tx-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: CRM CABINET (ACTIVE) -->
+        <section class="view" id="view-crm">
+          <div class="data-bar">
+            <div class="data-status">
+              <span class="dot-green"></span>
+              <span data-fr="CRM Cabinet actif — Données de démonstration (100 % local RGPD). Ajoutez ou modifiez vos dossiers en un clic." data-en="Firm CRM Active — Demo dataset (100% local GDPR). Add or update client files in one click.">CRM Cabinet actif — Données de démonstration (100 % local RGPD). Ajoutez ou modifiez vos dossiers en un clic.</span>
+            </div>
+            <div class="data-actions">
+              <button type="button" id="btn-toggle-add-client" class="btn btn-accent" data-fr="+ Nouveau dossier client" data-en="+ New Client File">+ Nouveau dossier client</button>
+              <button type="button" id="btn-export-crm-csv" class="btn btn-ghost" data-fr="Exporter CSV" data-en="Export CSV">Exporter CSV</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card k-net">
+              <div class="kpi-label" data-fr="Clients Actifs" data-en="Active Clients">Clients Actifs</div>
+              <div class="kpi-value" id="crm-kpi-active" style="color:var(--brand-accent);">0</div>
+              <div class="kpi-sub" id="crm-kpi-total">0 dossiers suivis</div>
+            </div>
+            <div class="kpi-card k-vat">
+              <div class="kpi-label" data-fr="Échéances TVA / Bilan" data-en="VAT / Closing Deadlines">Échéances TVA / Bilan</div>
+              <div class="kpi-value" id="crm-kpi-due" style="color:var(--amber);">0</div>
+              <div class="kpi-sub" data-fr="À valider ou relancer" data-en="To validate or follow up">À valider ou relancer</div>
+            </div>
+            <div class="kpi-card k-in">
+              <div class="kpi-label" data-fr="Honoraires Récurrents" data-en="Recurring Monthly Fees">Honoraires Récurrents</div>
+              <div class="kpi-value" id="crm-kpi-mrr" style="color:var(--emerald);">0 €</div>
+              <div class="kpi-sub" data-fr="Estimation mensuelle HT" data-en="Estimated monthly recurring">Estimation mensuelle HT</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" data-fr="Temps Économisé" data-en="Time Saved">Temps Économisé</div>
+              <div class="kpi-value" style="color:var(--text);">~10 h / sem.</div>
+              <div class="kpi-sub" data-fr="Suivi centralisé en minutes" data-en="Centralized in minutes">Suivi centralisé en minutes</div>
+            </div>
+          </div>
+
+          <!-- Inline Add Client Form -->
+          <form id="crm-add-form" class="crm-add-panel">
+            <div style="font-weight:800;font-size:15.5px;margin-bottom:12px;" data-fr="Ajouter un nouveau dossier client (stockage 100 % local)" data-en="Add New Client File (100% local storage)">Ajouter un nouveau dossier client (stockage 100 % local)</div>
+            <div class="crm-form-grid">
+              <div>
+                <label for="crm-new-name" data-fr="Société / Client" data-en="Company / Client">Société / Client</label>
+                <input type="text" id="crm-new-name" placeholder="Ex. Garage Martin SAS" required />
+              </div>
+              <div>
+                <label for="crm-new-regime" data-fr="Régime TVA" data-en="VAT Regime">Régime TVA</label>
+                <select id="crm-new-regime">
+                  <option value="Réel Normal (Mensuel)">Réel Normal (Mensuel)</option>
+                  <option value="Réel Simplifié">Réel Simplifié</option>
+                  <option value="Franchise / Micro">Franchise / Micro</option>
+                  <option value="Exonéré / Bilan">Exonéré / Bilan</option>
+                </select>
+              </div>
+              <div>
+                <label for="crm-new-date" data-fr="Prochaine Échéance" data-en="Next Deadline">Prochaine Échéance</label>
+                <input type="text" id="crm-new-date" value="15/01/2027" placeholder="JJ/MM/AAAA" required />
+              </div>
+              <div>
+                <label for="crm-new-fee" data-fr="Honoraires (€/mois)" data-en="Monthly Fee (€)">Honoraires (€/mois)</label>
+                <input type="number" id="crm-new-fee" value="450" min="0" step="10" required />
+              </div>
+              <div>
+                <label for="crm-new-status" data-fr="Statut initial" data-en="Initial Status">Statut initial</label>
+                <select id="crm-new-status">
+                  <option value="Actif">Actif</option>
+                  <option value="TVA à valider">TVA à valider</option>
+                  <option value="Prospect">Prospect</option>
+                  <option value="Relance">Relance</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-emerald" data-fr="Enregistrer le dossier" data-en="Save Client File">Enregistrer le dossier</button>
+              <button type="button" id="btn-cancel-add" class="btn btn-ghost" data-fr="Annuler" data-en="Cancel">Annuler</button>
+            </div>
+          </form>
+
+          <div class="card">
+            <div class="crm-toolbar">
+              <div class="filter-pills" id="crm-filters" role="group" aria-label="Filtrer par statut">
+                <button type="button" class="filter-pill active" data-filter="ALL" data-fr="Tous" data-en="All">Tous</button>
+                <button type="button" class="filter-pill" data-filter="Actif" data-fr="Actif" data-en="Active">Actif</button>
+                <button type="button" class="filter-pill" data-filter="TVA à valider" data-fr="TVA à valider" data-en="VAT Due">TVA à valider</button>
+                <button type="button" class="filter-pill" data-filter="Prospect" data-fr="Prospect" data-en="Prospect">Prospect</button>
+                <button type="button" class="filter-pill" data-filter="Relance" data-fr="Relance" data-en="Follow-up">Relance</button>
+              </div>
+              <input type="text" id="crm-search" class="search-input" placeholder="Rechercher un dossier..." />
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-fr="Client / Dossier" data-en="Client / File">Client / Dossier</th>
+                    <th data-fr="Régime TVA" data-en="VAT Regime">Régime TVA</th>
+                    <th data-fr="Prochaine Échéance" data-en="Next Deadline">Prochaine Échéance</th>
+                    <th data-fr="Statut" data-en="Status">Statut</th>
+                    <th style="text-align:right;" data-fr="Honoraires / mois" data-en="Fees / mo">Honoraires / mois</th>
+                    <th style="text-align:right;" data-fr="Action rapide" data-en="Quick Action">Action rapide</th>
+                  </tr>
+                </thead>
+                <tbody id="crm-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: PACK EXCEL PRO -->
+        <section class="view" id="view-excel">
+          <div class="excel-hero">
+            <div>
+              <h2 style="font-size:1.3rem;font-weight:800;margin-bottom:6px;" data-fr="Pack Excel Pro Natif FR — 179 Formules Auditées" data-en="Native FR Excel Pro Pack — 179 Audited Formulas">Pack Excel Pro Natif FR — 179 Formules Auditées</h2>
+              <p style="color:var(--muted);font-size:15px;max-width:680px;" data-fr="Classeur complet en marque blanche prêt à livrer à vos clients PME : 5 onglets synchronisés, 0 erreur de formule, compatible Microsoft Excel &amp; LibreOffice." data-en="Complete white-label workbook ready for SME clients: 5 synchronized French sheets, 0 formula errors, compatible with Microsoft Excel &amp; LibreOffice.">Classeur complet en marque blanche prêt à livrer à vos clients PME : 5 onglets synchronisés, 0 erreur de formule, compatible Microsoft Excel &amp; LibreOffice.</p>
+            </div>
+            <a href="downloads/Pack_Tresorerie_TVA_WhiteLabel_FR.xlsx" download class="btn btn-emerald" style="padding:12px 22px;font-size:15.5px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-fr="Télécharger le Pack Excel (.xlsx)" data-en="Download Excel Pack (.xlsx)">Télécharger le Pack Excel (.xlsx)</span>
+            </a>
+          </div>
+
+          <div class="sheets-grid">
+            <article class="sheet-card">
+              <div class="sheet-num" data-fr="Onglet 1" data-en="Sheet 1">Onglet 1</div>
+              <h3>Paramètres_Cabinet</h3>
+              <p data-fr="Identité marque blanche du cabinet, taux de TVA, exercice fiscal et seuils d'alerte trésorerie." data-en="Firm white-label identity, VAT rates, fiscal year settings, and cashflow alert thresholds.">Identité marque blanche du cabinet, taux de TVA, exercice fiscal et seuils d'alerte trésorerie.</p>
+            </article>
+            <article class="sheet-card">
+              <div class="sheet-num" data-fr="Onglet 2" data-en="Sheet 2">Onglet 2</div>
+              <h3>Tableau_de_Bord</h3>
+              <p data-fr="Synthèse exécutive automatique : CA HT/TTC, marge nette, position TVA et indicateurs mensuels." data-en="Executive summary KPIs: revenue net/gross, net margin, VAT balance, and monthly ratios.">Synthèse exécutive automatique : CA HT/TTC, marge nette, position TVA et indicateurs mensuels.</p>
+            </article>
+            <article class="sheet-card">
+              <div class="sheet-num" data-fr="Onglet 3" data-en="Sheet 3">Onglet 3</div>
+              <h3>Journal_Ventes_Achats_TVA</h3>
+              <p data-fr="Saisie structurée des ventes et achats avec ventilation automatique de TVA collectée et déductible." data-en="Structured sales and purchases ledger with automatic collected and deductible VAT breakdown.">Saisie structurée des ventes et achats avec ventilation automatique de TVA collectée et déductible.</p>
+            </article>
+            <article class="sheet-card">
+              <div class="sheet-num" data-fr="Onglet 4" data-en="Sheet 4">Onglet 4</div>
+              <h3>Trésorerie_12_Mois</h3>
+              <p data-fr="Plan de trésorerie prévisionnel sur 12 mois glissants avec solde cumulé et alertes de tension." data-en="Rolling 12-month cashflow forecast with cumulative balance and liquidity stress alerts.">Plan de trésorerie prévisionnel sur 12 mois glissants avec solde cumulé et alertes de tension.</p>
+            </article>
+            <article class="sheet-card">
+              <div class="sheet-num" data-fr="Onglet 5" data-en="Sheet 5">Onglet 5</div>
+              <h3>Rapprochement_Bancaire</h3>
+              <p data-fr="Pointage rapide relevé bancaire vs comptabilité pour détecter les écarts avant clôture." data-en="Fast bank statement vs ledger reconciliation to flag discrepancies before closing.">Pointage rapide relevé bancaire vs comptabilité pour détecter les écarts avant clôture.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 4: SUPPORT VIP -->
+        <section class="view" id="view-support">
+          <div class="support-grid">
+            <div class="card">
+              <div class="card-head">
+                <h2 data-fr="Créer une Demande Support VIP" data-en="Create VIP Support Brief">Créer une Demande Support VIP</h2>
+                <span class="nav-pill" id="support-sla-badge">Support VIP &lt; 2h</span>
+              </div>
+              <div class="form-group">
+                <label for="sup-subject" data-fr="Objet de la demande" data-en="Request Subject">Objet de la demande</label>
+                <input type="text" id="sup-subject" placeholder="Ex. Ajout d'un collaborateur ou personnalisation CRM" />
+              </div>
+              <div class="form-group">
+                <label for="sup-priority" data-fr="Priorité" data-en="Priority">Priorité</label>
+                <select id="sup-priority">
+                  <option value="Normale">Normale (Standard)</option>
+                  <option value="Haute">Haute (Clôture / Client en attente)</option>
+                  <option value="Critique">Critique (Blocage opérationnel)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="sup-desc" data-fr="Détails techniques" data-en="Technical Details">Détails techniques</label>
+                <textarea id="sup-desc" placeholder="Décrivez votre besoin ou l'évolution souhaitée..."></textarea>
+              </div>
+              <button type="button" id="btn-gen-ticket" class="btn btn-accent" data-fr="Générer le brief de ticket" data-en="Generate Ticket Brief">Générer le brief de ticket</button>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2 data-fr="Brief Prêt à Envoyer" data-en="Ready-to-Send Brief">Brief Prêt à Envoyer</h2>
+              </div>
+              <pre class="brief-pre" id="ticket-output"></pre>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" id="btn-copy-ticket" class="btn btn-ghost" data-fr="Copier le brief" data-en="Copy Brief">Copier le brief</button>
+                <a id="btn-mailto-ticket" href="mailto:hello@ahl-automation.eu" class="btn btn-emerald" data-fr="Ouvrir dans mon Email →" data-en="Open in Email Client →">Ouvrir dans mon Email →</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: SETTINGS -->
+        <section class="view" id="view-settings">
+          <div class="card">
+            <div class="card-head">
+              <h2 data-fr="Identité &amp; Configuration du Cabinet" data-en="Firm Identity &amp; Configuration">Identité &amp; Configuration du Cabinet</h2>
+            </div>
+            <div class="settings-grid">
+              <div class="setting-item">
+                <div class="setting-k" data-fr="Nom du Cabinet" data-en="Firm Name">Nom du Cabinet</div>
+                <div class="setting-v" id="set-name">—</div>
+              </div>
+              <div class="setting-item">
+                <div class="setting-k" data-fr="Formule Active" data-en="Active Tier">Formule Active</div>
+                <div class="setting-v" id="set-plan">—</div>
+              </div>
+              <div class="setting-item">
+                <div class="setting-k" data-fr="Responsable &amp; Email" data-en="Contact &amp; Email">Responsable &amp; Email</div>
+                <div class="setting-v" id="set-contact">—</div>
+              </div>
+              <div class="setting-item">
+                <div class="setting-k" data-fr="Couleur de Marque" data-en="Brand Accent Color">Couleur de Marque</div>
+                <div class="setting-v"><span class="color-dot" id="set-color-dot"></span><span id="set-color-hex">#2563EB</span></div>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <a href="onboarding.html" class="btn btn-accent" data-fr="Modifier nom, logo ou couleur →" data-en="Edit Name, Logo or Color →">Modifier nom, logo ou couleur →</a>
+              <a href="subscribe.html" class="btn btn-ghost" data-fr="Changer de formule (Sans CRM / Pro + CRM / Multi-Agences)" data-en="Switch Plan (No CRM / Pro + CRM / Multi-Branch)">Changer de formule (Sans CRM / Pro + CRM / Multi-Agences)</a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const DEFAULT_CFG = {
+        platform: "AHL GO",
+        plan: "pme",
+        crmIncluded: true,
+        planLabelFr: "Pro · Portail + CRM",
+        planLabelEn: "Pro · Portal + CRM",
+        slaFr: "Support VIP < 2h",
+        slaEn: "VIP Support < 2h",
+        cabinetName: "Cabinet Mercier & Associés",
+        contactName: "Claire Mercier",
+        email: "direction@cabinet-mercier.fr",
+        brandColor: "#2563EB",
+        logoDataUrl: "",
+        lang: "fr"
+      };
+
+      const DEMO_TX = [
+        { date: "2026-07-04", label: "Honoraires Mensuels — SAS Dumont", cat: "Honoraires", amount: 14800 },
+        { date: "2026-07-12", label: "Charges Logiciels & Cloud EU", cat: "Outils", amount: -3450 },
+        { date: "2026-07-24", label: "Mission Audit TVA — Groupe Valois", cat: "Conseil", amount: 9600 },
+        { date: "2026-08-05", label: "Honoraires Mensuels — Portefeuille PME", cat: "Honoraires", amount: 16200 },
+        { date: "2026-08-18", label: "Salaires & Cotisations Sociales", cat: "Paie", amount: -11200 },
+        { date: "2026-09-03", label: "Clôture Trimestrielle — Atelier Nord", cat: "Clôture", amount: 18400 },
+        { date: "2026-09-19", label: "Loyer Bureaux & Assurances Pro", cat: "Structure", amount: -6800 },
+        { date: "2026-10-08", label: "Forfait Pilotage Trésorerie (12 PME)", cat: "Abonnements", amount: 21500 },
+        { date: "2026-10-21", label: "Salaires & Charges Sociales", cat: "Paie", amount: -12400 },
+        { date: "2026-11-06", label: "Accompagnement Bilan — BioSanté SAS", cat: "Conseil", amount: 19800 },
+        { date: "2026-11-22", label: "Prestataires IT & Sécurité RGPD", cat: "Outils", amount: -5900 },
+        { date: "2026-12-04", label: "Honoraires Fin d'Exercice — Réseau Ouest", cat: "Honoraires", amount: 24900 },
+        { date: "2026-12-14", label: "Salaires & Primes Équipe", cat: "Paie", amount: -13600 }
+      ];
+
+      const DEFAULT_CLIENTS = [
+        { id: "c1", name: "Boulangerie Moreau SAS", regime: "Réel Normal (Mensuel)", due: "24/12/2026", status: "TVA à valider", fee: 420 },
+        { id: "c2", name: "Atelier Laurent SARL", regime: "Réel Simplifié", due: "15/01/2027", status: "Actif", fee: 580 },
+        { id: "c3", name: "Studio Vasseur EURL", regime: "Franchise / Micro", due: "31/12/2026", status: "Actif", fee: 260 },
+        { id: "c4", name: "Cabinet Médical Parc SELARL", regime: "Exonéré / Bilan", due: "10/01/2027", status: "Relance", fee: 750 },
+        { id: "c5", name: "Transports Delacroix SAS", regime: "Réel Normal (Mensuel)", due: "28/12/2026", status: "Prospect", fee: 890 }
+      ];
+
+      const STATUS_ORDER = ["Prospect", "Actif", "TVA à valider", "Relance"];
+
+      let cfg = Object.assign({}, DEFAULT_CFG);
+      try { const raw = localStorage.getItem("ahl_go_cabinet_config"); if (raw) cfg = Object.assign({}, DEFAULT_CFG, JSON.parse(raw)); } catch (e) {}
+
+      let clients = DEFAULT_CLIENTS.slice();
+      try { const rc = localStorage.getItem("ahl_go_crm_clients"); if (rc) { const parsed = JSON.parse(rc); if (Array.isArray(parsed) && parsed.length) clients = parsed; } } catch (e) {}
+
+      let currentLang = localStorage.getItem("ahl_go_lang") || cfg.lang || "fr";
+      let transactions = DEMO_TX.slice();
+      let isDemoData = true;
+      let activeView = "dashboard";
+      let crmFilter = "ALL";
+      const themeBtn = document.getElementById("theme-toggle");
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          root.setAttribute("data-theme", "dark");
+          themeBtn.innerHTML = '☀️ <span data-fr="Clair" data-en="Light">' + (currentLang === "en" ? "Light" : "Clair") + '</span>';
+        } else {
+          root.removeAttribute("data-theme");
+          themeBtn.innerHTML = '🌙 <span data-fr="Sombre" data-en="Dark">' + (currentLang === "en" ? "Dark" : "Sombre") + '</span>';
+        }
+        localStorage.setItem("ahl_go_theme", theme);
+        renderDashboard();
+      }
+
+      function monogram(name) {
+        const parts = (name || "AG").trim().split(/\s+/).filter(Boolean);
+        return parts.length === 1 ? parts[0].slice(0, 2).toUpperCase() : (parts[0][0] + parts[1][0]).toUpperCase();
+      }
+      function fmtEur(n) { return Math.round(n).toLocaleString("fr-FR") + " €"; }
+      function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+      function applyBranding() {
+        root.style.setProperty("--brand-accent", cfg.brandColor || "#2563EB");
+        document.getElementById("side-name").textContent = cfg.cabinetName;
+        const planText = currentLang === "en" ? cfg.planLabelEn : cfg.planLabelFr;
+        const slaText = currentLang === "en" ? cfg.slaEn : cfg.slaFr;
+        document.getElementById("side-plan").textContent = planText;
+        document.getElementById("top-sla").textContent = slaText;
+        document.getElementById("support-sla-badge").textContent = slaText;
+        document.getElementById("nav-sla-pill").textContent = cfg.plan === "tpe" ? "< 4h" : (cfg.plan === "chaine" ? "Dédié" : "< 2h");
+
+        const logoBox = document.getElementById("side-logo");
+        if (cfg.logoDataUrl) {
+          logoBox.innerHTML = "";
+          const img = document.createElement("img");
+          img.src = cfg.logoDataUrl; img.alt = cfg.cabinetName;
+          logoBox.appendChild(img);
+        } else {
+          logoBox.textContent = monogram(cfg.cabinetName);
+        }
+
+        document.getElementById("set-name").textContent = cfg.cabinetName;
+        document.getElementById("set-plan").textContent = planText;
+        document.getElementById("set-contact").textContent = cfg.contactName + " (" + cfg.email + ")";
+        document.getElementById("set-color-dot").style.background = cfg.brandColor;
+        document.getElementById("set-color-hex").textContent = (cfg.brandColor || "#2563EB").toUpperCase();
+      }
+
+      function renderDashboard() {
+        let totalIn = 0, totalOut = 0, inCount = 0, outCount = 0;
+        const byMonth = {};
+        transactions.forEach(function (tx) {
+          const m = (tx.date || "2026-12").slice(0, 7);
+          if (!byMonth[m]) byMonth[m] = { inflow: 0, outflow: 0 };
+          if (tx.amount >= 0) { totalIn += tx.amount; inCount++; byMonth[m].inflow += tx.amount; }
+          else { totalOut += Math.abs(tx.amount); outCount++; byMonth[m].outflow += Math.abs(tx.amount); }
+        });
+
+        const net = totalIn - totalOut;
+        const vat = Math.max(0, net * 0.20);
+        const margin = totalIn > 0 ? Math.round((net / totalIn) * 100) : 0;
+
+        document.getElementById("kpi-in").textContent = "+" + fmtEur(totalIn);
+        document.getElementById("kpi-out").textContent = "-" + fmtEur(totalOut);
+        document.getElementById("kpi-net").textContent = (net >= 0 ? "+" : "") + fmtEur(net);
+        document.getElementById("kpi-vat").textContent = fmtEur(vat);
+
+        const opWord = currentLang === "en" ? "entries" : "opérations";
+        document.getElementById("kpi-in-count").textContent = inCount + " " + opWord;
+        document.getElementById("kpi-out-count").textContent = outCount + " " + opWord;
+        document.getElementById("kpi-margin").textContent = (currentLang === "en" ? "Net margin: " : "Marge nette : ") + margin + " %";
+
+        const dot = document.getElementById("data-dot");
+        const bText = document.getElementById("data-banner-text");
+        if (isDemoData) {
+          dot.className = "dot-amber";
+          bText.textContent = currentLang === "en"
+            ? "Demo dataset loaded — upload your bank CSV statement for live figures (100% local GDPR)."
+            : "Données de démonstration chargées — importez un relevé CSV bancaire pour vos chiffres réels (100 % local RGPD).";
+        } else {
+          dot.className = "dot-green";
+          bText.textContent = currentLang === "en"
+            ? "Live CSV loaded locally (" + transactions.length + " rows) — zero server transfer."
+            : "Relevé CSV chargé en local (" + transactions.length + " écritures) — zéro transfert serveur.";
+        }
+
+        const isDark = root.getAttribute("data-theme") === "dark";
+        const gridStroke = isDark ? "#1F2937" : "#E2E8F0";
+        const axisText = isDark ? "#94A3B8" : "#475569";
+        const inColor = isDark ? "#10B981" : "#059669";
+        const outColor = isDark ? "#F87171" : "#DC2626";
+
+        const months = Object.keys(byMonth).sort().slice(-6);
+        const maxVal = Math.max(1000, ...months.map(m => Math.max(byMonth[m].inflow, byMonth[m].outflow)));
+        const svg = document.getElementById("cashflow-svg");
+        const W = 560, H = 250, padL = 52, padR = 16, padT = 18, padB = 34;
+        const plotW = W - padL - padR, plotH = H - padT - padB;
+
+        let html = "";
+        for (let i = 0; i <= 4; i++) {
+          const y = padT + (plotH * i) / 4;
+          const val = Math.round(maxVal * (1 - i / 4) / 1000);
+          html += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="' + gridStroke + '" stroke-width="1" />';
+          html += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" fill="' + axisText + '" font-size="11" font-weight="600">' + val + 'k€</text>';
+        }
+        const slotW = plotW / Math.max(1, months.length);
+        const barW = Math.min(28, slotW * 0.3);
+        months.forEach(function (m, idx) {
+          const cx = padL + slotW * idx + slotW / 2;
+          const inH = (byMonth[m].inflow / maxVal) * plotH;
+          const outH = (byMonth[m].outflow / maxVal) * plotH;
+          html += '<rect x="' + (cx - barW - 3) + '" y="' + (padT + plotH - inH) + '" width="' + barW + '" height="' + Math.max(3, inH) + '" rx="4" fill="' + inColor + '" />';
+          html += '<rect x="' + (cx + 3) + '" y="' + (padT + plotH - outH) + '" width="' + barW + '" height="' + Math.max(3, outH) + '" rx="4" fill="' + outColor + '" opacity="0.86" />';
+          html += '<text x="' + cx + '" y="' + (H - 10) + '" text-anchor="middle" fill="' + axisText + '" font-size="12" font-weight="700">' + m.slice(5) + '/' + m.slice(2, 4) + '</text>';
+        });
+        svg.innerHTML = html;
+        renderTable();
+      }
+
+      function renderTable() {
+        const q = (document.getElementById("tx-search").value || "").trim().toLowerCase();
+        const tbody = document.getElementById("tx-tbody");
+        const filtered = transactions.filter(function (tx) {
+          return !q || tx.label.toLowerCase().includes(q) || tx.cat.toLowerCase().includes(q) || tx.date.includes(q);
+        }).slice().reverse().slice(0, 10);
+
+        tbody.innerHTML = filtered.map(function (tx) {
+          const cls = tx.amount >= 0 ? "amt-pos" : "amt-neg";
+          const sign = tx.amount >= 0 ? "+" : "";
+          return "<tr>"
+            + "<td style='white-space:nowrap;color:var(--muted);'>" + esc(tx.date) + "</td>"
+            + "<td style='font-weight:600;'>" + esc(tx.label) + "</td>"
+            + "<td><span class='cat-tag'>" + esc(tx.cat) + "</span></td>"
+            + "<td class='" + cls + "'>" + sign + fmtEur(tx.amount) + "</td>"
+            + "</tr>";
+        }).join("");
+      }
+
+      function statusClass(st) {
+        if (st === "Actif") return "st-actif";
+        if (st === "TVA à valider") return "st-tva";
+        if (st === "Relance") return "st-relance";
+        return "st-prospect";
+      }
+
+      function statusLabel(st) {
+        if (currentLang !== "en") return st;
+        if (st === "Actif") return "Active";
+        if (st === "TVA à valider") return "VAT Due";
+        if (st === "Relance") return "Follow-up";
+        return "Prospect";
+      }
+
+      function renderCrm() {
+        const activeCount = clients.filter(c => c.status !== "Prospect").length;
+        const dueCount = clients.filter(c => c.status === "TVA à valider" || c.status === "Relance").length;
+        const mrr = clients.filter(c => c.status !== "Prospect").reduce((s, c) => s + (Number(c.fee) || 0), 0);
+
+        document.getElementById("nav-crm-count").textContent = String(clients.length);
+        document.getElementById("crm-kpi-active").textContent = String(activeCount);
+        document.getElementById("crm-kpi-total").textContent = clients.length + (currentLang === "en" ? " total files" : " dossiers suivis");
+        document.getElementById("crm-kpi-due").textContent = String(dueCount);
+        document.getElementById("crm-kpi-mrr").textContent = fmtEur(mrr);
+
+        const q = (document.getElementById("crm-search").value || "").trim().toLowerCase();
+        const rows = clients.filter(function (c) {
+          const matchFilter = crmFilter === "ALL" || c.status === crmFilter;
+          const matchQ = !q || c.name.toLowerCase().includes(q) || c.regime.toLowerCase().includes(q) || c.due.includes(q);
+          return matchFilter && matchQ;
+        });
+
+        const btnTxt = currentLang === "en" ? "Next status →" : "Statut suivant →";
+        document.getElementById("crm-tbody").innerHTML = rows.map(function (c) {
+          return "<tr>"
+            + "<td style='font-weight:700;'>" + esc(c.name) + "</td>"
+            + "<td><span class='cat-tag'>" + esc(c.regime) + "</span></td>"
+            + "<td style='white-space:nowrap;font-weight:600;'>" + esc(c.due) + "</td>"
+            + "<td><span class='st-badge " + statusClass(c.status) + "'>" + esc(statusLabel(c.status)) + "</span></td>"
+            + "<td class='amt-pos'>" + fmtEur(c.fee) + "</td>"
+            + "<td style='text-align:right;'><button type='button' class='btn btn-ghost btn-sm crm-cycle' data-id='" + esc(c.id) + "'>" + btnTxt + "</button></td>"
+            + "</tr>";
+        }).join("");
+
+        document.querySelectorAll(".crm-cycle").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-id");
+            const item = clients.find(x => x.id === id);
+            if (!item) return;
+            const idx = STATUS_ORDER.indexOf(item.status);
+            item.status = STATUS_ORDER[(idx + 1) % STATUS_ORDER.length];
+            localStorage.setItem("ahl_go_crm_clients", JSON.stringify(clients));
+            renderCrm();
+          });
+        });
+      }
+
+      function parseCsv(text) {
+        const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        if (lines.length < 2) return [];
+        const delim = lines[0].includes(";") ? ";" : ",";
+        const rows = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(delim).map(c => c.replace(/^"|"$/g, "").trim());
+          if (cols.length < 2) continue;
+          const rawAmt = cols[cols.length - 1].replace(/\s/g, "").replace(",", ".").replace(/[^0-9.-]/g, "");
+          const amount = parseFloat(rawAmt);
+          if (!isNaN(amount)) {
+            rows.push({ date: (cols[0] || "2026-12-01").slice(0, 10), label: cols[1] || "Opération", cat: cols.length > 3 ? cols[2] : "Banque", amount: amount });
+          }
+        }
+        return rows;
+      }
+
+      function updateTicketBrief() {
+        const subj = document.getElementById("sup-subject").value.trim() || (currentLang === "en" ? "Portal / CRM request" : "Demande Portail / CRM");
+        const prio = document.getElementById("sup-priority").value;
+        const desc = document.getElementById("sup-desc").value.trim() || (currentLang === "en" ? "Please specify your request here." : "Précisez votre besoin ici.");
+        const planText = currentLang === "en" ? cfg.planLabelEn : cfg.planLabelFr;
+        const slaText = currentLang === "en" ? cfg.slaEn : cfg.slaFr;
+
+        const brief = [
+          "=== AHL GO · TICKET SUPPORT VIP ===",
+          "Cabinet   : " + cfg.cabinetName,
+          "Formule   : " + planText + " (" + slaText + ")",
+          "Contact   : " + cfg.contactName + " <" + cfg.email + ">",
+          "Priorité  : " + prio,
+          "Objet     : " + subj,
+          "-----------------------------------",
+          desc
+        ].join("\n");
+
+        document.getElementById("ticket-output").textContent = brief;
+        document.getElementById("btn-mailto-ticket").setAttribute("href", "mailto:hello@ahl-automation.eu?subject=" + encodeURIComponent("[AHL GO VIP - " + prio + "] " + subj) + "&body=" + encodeURIComponent(brief));
+      }
+
+      const TITLES = {
+        dashboard: { fr: "Tableau de bord TVA & Trésorerie", en: "VAT & Cashflow Dashboard" },
+        crm: { fr: "CRM Cabinet · Clients & Dossiers", en: "Firm CRM · Clients & Files" },
+        excel: { fr: "Pack Excel Pro (179 formules)", en: "Excel Pro Pack (179 formulas)" },
+        support: { fr: "Support VIP Prioritaire", en: "Priority VIP Support" },
+        settings: { fr: "Paramètres & Identité Marque Blanche", en: "White-Label Brand & Settings" }
+      };
+
+      function switchView(view) {
+        if (!TITLES[view]) view = "dashboard";
+        activeView = view;
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        document.getElementById("view-" + view).classList.add("active");
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-view") === view));
+        document.getElementById("top-title").textContent = TITLES[view][currentLang];
+        closeSidebar();
+      }
+
+      function applyLang(lang) {
+        currentLang = lang;
+        root.lang = lang;
+        localStorage.setItem("ahl_go_lang", lang);
+        document.querySelectorAll("[data-fr][data-en]").forEach(function (el) {
+          el.textContent = el.getAttribute("data-" + lang);
+        });
+        document.getElementById("btn-fr").classList.toggle("active", lang === "fr");
+        document.getElementById("btn-en").classList.toggle("active", lang === "en");
+        document.getElementById("top-title").textContent = TITLES[activeView][lang];
+        applyBranding();
+        renderDashboard();
+        renderCrm();
+        updateTicketBrief();
+      }
+
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("sidebar-overlay");
+      function closeSidebar() { sidebar.classList.remove("open"); overlay.classList.remove("show"); }
+
+      document.getElementById("menu-btn").addEventListener("click", function () { sidebar.classList.toggle("open"); overlay.classList.toggle("show"); });
+      overlay.addEventListener("click", closeSidebar);
+      themeBtn.addEventListener("click", function () { applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"); });
+
+      document.querySelectorAll(".nav-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { switchView(btn.getAttribute("data-view")); });
+      });
+
+      document.getElementById("btn-fr").addEventListener("click", function () { applyLang("fr"); });
+      document.getElementById("btn-en").addEventListener("click", function () { applyLang("en"); });
+      document.getElementById("tx-search").addEventListener("input", renderTable);
+      document.getElementById("crm-search").addEventListener("input", renderCrm);
+
+      document.querySelectorAll("#crm-filters .filter-pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          crmFilter = pill.getAttribute("data-filter");
+          document.querySelectorAll("#crm-filters .filter-pill").forEach(p => p.classList.toggle("active", p === pill));
+          renderCrm();
+        });
+      });
+
+      const addPanel = document.getElementById("crm-add-form");
+      document.getElementById("btn-toggle-add-client").addEventListener("click", function () { addPanel.classList.toggle("open"); });
+      document.getElementById("btn-cancel-add").addEventListener("click", function () { addPanel.classList.remove("open"); });
+
+      addPanel.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("crm-new-name").value.trim();
+        if (!name) return;
+        clients.unshift({
+          id: "c_" + Date.now(),
+          name: name,
+          regime: document.getElementById("crm-new-regime").value,
+          due: document.getElementById("crm-new-date").value.trim() || "15/01/2027",
+          status: document.getElementById("crm-new-status").value,
+          fee: Number(document.getElementById("crm-new-fee").value) || 0
+        });
+        localStorage.setItem("ahl_go_crm_clients", JSON.stringify(clients));
+        document.getElementById("crm-new-name").value = "";
+        addPanel.classList.remove("open");
+        renderCrm();
+      });
+
+      document.getElementById("btn-export-crm-csv").addEventListener("click", function () {
+        const header = "Client;Regime_TVA;Echeance;Statut;Honoraires_EUR";
+        const rows = clients.map(c => [c.name, c.regime, c.due, c.status, c.fee].map(v => '"' + String(v).replace(/"/g, '""') + '"').join(";"));
+        const blob = new Blob(["\uFEFF" + [header].concat(rows).join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "ahl_go_crm_clients.csv";
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("btn-load-demo").addEventListener("click", function () { transactions = DEMO_TX.slice(); isDemoData = true; renderDashboard(); });
+      document.getElementById("csv-upload").addEventListener("change", function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          const parsed = parseCsv(String(reader.result || ""));
+          if (parsed.length > 0) { transactions = parsed; isDemoData = false; renderDashboard(); }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("btn-gen-ticket").addEventListener("click", updateTicketBrief);
+      document.getElementById("btn-copy-ticket").addEventListener("click", function () {
+        const txt = document.getElementById("ticket-output").textContent;
+        if (navigator.clipboard) navigator.clipboard.writeText(txt);
+        const btn = document.getElementById("btn-copy-ticket");
+        btn.textContent = currentLang === "en" ? "Copied ✓" : "Copié ✓";
+        setTimeout(function () { btn.textContent = currentLang === "en" ? "Copy Brief" : "Copier le brief"; }, 1500);
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const initTab = params.get("tab");
+      if (initTab && TITLES[initTab]) activeView = initTab;
+
+      applyTheme(localStorage.getItem("ahl_go_theme") || "light");
+      applyLang(currentLang);
+      switchView(activeView);
+    })();
+  </script>
+</body>
+</html>
