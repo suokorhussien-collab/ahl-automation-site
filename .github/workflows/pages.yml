@@ -1,0 +1,20 @@
+name: deploy-fr-b2b-pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out
+          cp -r *.html styles.css og-card.svg sitemap.xml robots.txt llms.txt _headers .nojekyll out/
+          cd out
+          git init -b gh-pages
+          git add -A
+          git -c user.name=ahl-automation-bot -c user.email=bot@users.noreply.github.com commit -m "deploy ahl-automation-site"
+          git push -f https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }} gh-pages

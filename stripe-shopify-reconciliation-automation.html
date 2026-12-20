@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stripe &amp; Shopify Reconciliation Automation | AHL Automation</title>
+  <meta name="description" content="Automate Stripe, Shopify, and bank payout reconciliation into Pennylane, Xero, or ERP with VAT anomaly checks, duplicate blocking, and audit trails.">
+  <link rel="canonical" href="https://suokorhussien-collab.github.io/ahl-automation-site/stripe-shopify-reconciliation-automation.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://suokorhussien-collab.github.io/ahl-automation-site/stripe-shopify-reconciliation-automation.html">
+  <meta property="og:title" content="Stripe &amp; Shopify Reconciliation Automation | AHL Automation">
+  <meta property="og:description" content="Fixed-scope automated reconciliation for Stripe payouts, Shopify orders, fees, refunds, and bank feeds into Pennylane, Xero, or ERP.">
+  <meta property="og:image" content="https://suokorhussien-collab.github.io/ahl-automation-site/og-card.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "Stripe & Shopify Payout Reconciliation Automation",
+        "provider": {
+          "@type": "Organization",
+          "name": "AHL Automation Studio",
+          "url": "https://suokorhussien-collab.github.io/ahl-automation-site/",
+          "email": "hello@ahl-automation.eu"
+        },
+        "serviceType": "Financial and RevOps Auto-Reconciliation",
+        "areaServed": ["France", "United Kingdom", "European Union", "United States"],
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "EUR",
+          "price": "3000",
+          "description": "Fixed-scope setup from €3,000–€8,000 plus optional €500–€1,500/month maintenance retainer."
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does automated Stripe and Shopify payout reconciliation handle net payouts, fees, and refunds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The pipeline maps each Stripe payout batch ID to underlying Shopify orders, gateway fees, refunds, chargebacks, and multi-rate VAT lines so the net bank deposit matches gross sales down to the cent before syncing to Pennylane, Xero, or your ERP."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which accounting and ERP platforms are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We integrate with Pennylane, Xero, QuickBooks, Sage, NetSuite, Odoo, and structured executive Excel/Google Sheets ledgers using idempotent APIs, Make.com, n8n, or custom Python workers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when a payout or VAT amount does not match?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unmatched items are never silently forced or overwritten. They are routed to a structured exception log with the exact order ID, payout reference, and delta so your finance controller can resolve anomalies in minutes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">A</span>
+        <span>AHL Automation Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="ai-invoice-extraction-erp-automation.html">AI Invoice Extraction</a>
+        <a href="accounting-firm-white-label-automation.html">Accounting Partners</a>
+        <a href="mailto:hello@ahl-automation.eu?subject=Stripe%20Shopify%20Reconciliation%20Diagnostic">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">FINANCE &amp; REVOPS AUTOMATION  •  EN / FR  •  € EUR</span>
+        <h1>Stripe &amp; Shopify Payout Reconciliation Automation for Finance Teams</h1>
+        <p class="hero-sub">Stop spending days every month matching lump-sum Stripe bank deposits against Shopify orders, gateway fees, partial refunds, and multi-country VAT rates. We build fixed-scope reconciliation pipelines into Pennylane, Xero, ERP, or executive Excel with deterministic audit logs.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="mailto:hello@ahl-automation.eu?subject=Stripe%20Shopify%20Reconciliation%20Diagnostic">Request a 15-Minute Technical Diagnostic</a>
+          <a class="btn-secondary" href="index.html">Back to All 4 Systems</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-label">OPERATIONAL ARCHITECTURE</div>
+        <h2>What the Reconciliation Pipeline Solves Every Month-End</h2>
+        <p class="section-intro">Designed for CFOs, e-commerce operations directors, and controllers who require cent-accurate books without manual CSV copy-paste.</p>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">01  •  Net-to-Gross Breakdown</span>
+            <h3>Payout Batch to Order-Level Matching</h3>
+            <p>Splits every Stripe or payment-gateway bank transfer into gross revenue, shipping, discounts, processing fees, refunds, and reserve adjustments automatically.</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">02  •  VAT &amp; Anomaly Flags</span>
+            <h3>Deterministic Validation &amp; Duplicate Blocking</h3>
+            <p>Enforces idempotency keys on every sync so webhooks never double-post entries, and isolates VAT/TVA or currency-conversion deltas into an exception queue.</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">03  •  Target Ledgers</span>
+            <h3>Pennylane, Xero, ERP &amp; Executive Reporting</h3>
+            <p>Outputs clean journal-ready feeds for Pennylane, Xero, QuickBooks, Sage, or Odoo alongside live cashflow trackers your finance team owns 100%.</p>
+          </div>
+          <div class="card">
+            <span class="card-tag gold">04  •  Commercial Terms</span>
+            <h3>Fixed-Scope Delivery &amp; Full Handover</h3>
+            <p>Typical implementation: €3,000–€8,000 fixed setup plus €500–€1,500/month optional maintenance retainer (3-month minimum, 15% off 3-month prepay), complete with EN/FR SOPs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-label">TECHNICAL FAQ</div>
+        <h2>Common Questions from CFOs &amp; E-Commerce Controllers</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>How does automated Stripe and Shopify payout reconciliation handle net payouts, fees, and refunds?</h3>
+            <p>The pipeline maps each Stripe payout batch ID to underlying Shopify orders, gateway fees, refunds, chargebacks, and multi-rate VAT lines so the net bank deposit matches gross sales down to the cent before syncing to Pennylane, Xero, or your ERP.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Which accounting and ERP platforms are supported?</h3>
+            <p>We integrate with Pennylane, Xero, QuickBooks, Sage, NetSuite, Odoo, and structured executive Excel/Google Sheets ledgers using idempotent APIs, Make.com, n8n, or custom Python workers.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What happens when a payout or VAT amount does not match?</h3>
+            <p>Unmatched items are never silently forced or overwritten. They are routed to a structured exception log with the exact order ID, payout reference, and delta so your finance controller can resolve anomalies in minutes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <h2>Ready to Eliminate Manual Payout Reconciliation?</h2>
+          <p class="hero-sub">Email your current payment gateways, target accounting tool, and monthly order volume for a 15-minute technical diagnostic and two concrete architecture options.</p>
+          <div class="cta-row">
+            <a class="btn-primary" href="mailto:hello@ahl-automation.eu?subject=Stripe%20Shopify%20Reconciliation%20Diagnostic">Email hello@ahl-automation.eu</a>
+            <a class="btn-secondary" href="ai-invoice-extraction-erp-automation.html">Next: AI Invoice Extraction →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 AHL Automation Studio</span>
+        <span>
+          <a href="index.html">Home</a> ·
+          <a href="ai-invoice-extraction-erp-automation.html">AI Invoice Extraction</a> ·
+          <a href="accounting-firm-white-label-automation.html">Accounting Partners</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
