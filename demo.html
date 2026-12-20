@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>45-Second Technical Walkthrough | AHL Automation Studio (EN/FR)</title>
+  <meta name="description" content="Watch the 45-second walkthrough of AHL Automation Studio's fixed-scope Stripe/Shopify reconciliation, AI PDF invoice extraction, and 7-day live pilot (EN/FR, EUR).">
+  <link rel="canonical" href="https://ahl-automation.eu/demo.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ahl-automation.eu/demo.html">
+  <meta property="og:title" content="45-Second Walkthrough | AHL Automation Studio">
+  <meta property="og:description" content="See how we eliminate 10+ hours/week of manual reconciliation and PDF invoice keying with a fixed-scope 7-day live pilot.">
+  <meta property="og:image" content="https://ahl-automation.eu/og-card.svg">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .demo-hero { padding: 56px 0 36px; text-align: center; }
+    .demo-kicker {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--emerald);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .demo-hero h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      line-height: 1.18;
+      max-width: 860px;
+      margin: 0 auto 16px;
+      letter-spacing: -0.02em;
+    }
+    .demo-hero p {
+      color: var(--text-muted);
+      font-size: 1.06rem;
+      max-width: 700px;
+      margin: 0 auto 28px;
+    }
+    .video-shell {
+      max-width: 960px;
+      margin: 0 auto 44px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .video-shell video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      border-radius: 10px;
+      background: #050812;
+    }
+    .video-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 6px 2px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .funnel-section { padding: 36px 0; }
+    .section-title { font-size: 1.55rem; margin-bottom: 8px; }
+    .section-sub { color: var(--text-muted); margin-bottom: 24px; }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .step-num {
+      color: var(--emerald);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .step-card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .step-card p { color: var(--text-muted); font-size: 0.94rem; }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .opt-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .opt-card.opt-a { border-color: rgba(16, 185, 129, 0.55); }
+    .opt-card.opt-b { border-color: rgba(212, 175, 55, 0.55); }
+    .opt-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .opt-a .opt-badge { background: var(--emerald-dim); color: var(--emerald); }
+    .opt-b .opt-badge { background: var(--gold-dim); color: var(--gold); }
+    .opt-price { font-size: 1.25rem; font-weight: 700; margin: 10px 0 14px; }
+    .opt-a .opt-price { color: var(--emerald); }
+    .opt-b .opt-price { color: var(--gold); }
+    .opt-card ul { list-style: none; display: grid; gap: 10px; color: var(--text-muted); font-size: 0.95rem; }
+    .opt-card li::before { content: "✓  "; color: var(--emerald); font-weight: 700; }
+    .cta-box {
+      margin: 44px 0 64px;
+      background: linear-gradient(135deg, #101b30, #0d1628);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      border-radius: 16px;
+      padding: 36px 28px;
+      text-align: center;
+    }
+    .cta-box h2 { font-size: 1.7rem; margin-bottom: 10px; }
+    .cta-box p { color: var(--text-muted); max-width: 640px; margin: 0 auto 24px; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      border-radius: 10px;
+      background: var(--emerald);
+      color: #04130e;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { filter: brightness(1.08); text-decoration: none; }
+    .cta-note { margin-top: 14px; font-size: 0.86rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">A</span>
+        <span>AHL Automation Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" data-en="Overview" data-fr="Accueil">Overview</a>
+        <a href="stripe-shopify-reconciliation-automation.html" data-en="Reconciliation" data-fr="Rapprochement">Reconciliation</a>
+        <a href="ai-invoice-extraction-erp-automation.html" data-en="AI Invoices" data-fr="Factures PDF">AI Invoices</a>
+        <a href="accounting-firm-white-label-automation.html" data-en="Accounting Firms" data-fr="Cabinets">Accounting Firms</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button id="btn-en" type="button" class="active">EN</button>
+          <button id="btn-fr" type="button">FR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="demo-hero">
+      <span class="demo-kicker" data-en="45-Second Executive Walkthrough  •  EN / FR" data-fr="Présentation Exécutive de 45 Secondes  •  FR / EN">45-Second Executive Walkthrough  •  EN / FR</span>
+      <h1 data-en="Zero-Error Financial &amp; Operations Automation — Built in 7 Days" data-fr="Automatisation Finance &amp; Opérations Zéro Erreur — Déployée en 7 Jours">Zero-Error Financial &amp; Operations Automation — Built in 7 Days</h1>
+      <p data-en="See how SMEs, e-commerce finance teams, and accounting practices eliminate 10+ hours/week of manual Stripe/Shopify reconciliation and PDF invoice entry—without changing their existing stack." data-fr="Découvrez comment les PME, DAF et cabinets comptables suppriment plus de 10 h/semaine de rapprochement manuel Stripe/Shopify et de saisie PDF—sans changer leurs outils existants.">See how SMEs, e-commerce finance teams, and accounting practices eliminate 10+ hours/week of manual Stripe/Shopify reconciliation and PDF invoice entry—without changing their existing stack.</p>
+
+      <div class="video-shell">
+        <video id="explainer-video" controls playsinline preload="metadata" poster="og-card.svg">
+          <source id="explainer-src" src="videos/ahl_studio_explainer_en_45s.mp4" type="video/mp4">
+          Your browser does not support HTML5 video.
+        </video>
+        <div class="video-meta">
+          <span data-en="Duration: 48 seconds  •  1080p HD  •  No signup required" data-fr="Durée : 48 secondes  •  1080p HD  •  Sans inscription">Duration: 48 seconds  •  1080p HD  •  No signup required</span>
+          <span data-en="Switch EN / FR above to watch in your preferred language" data-fr="Basculer EN / FR en haut pour changer la langue de la vidéo">Switch EN / FR above to watch in your preferred language</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="funnel-section">
+      <h2 class="section-title" data-en="What Happens in the First 7 Days" data-fr="Ce Qui Se Passe Pendant les 7 Premiers Jours">What Happens in the First 7 Days</h2>
+      <p class="section-sub" data-en="Read-only verification first. Zero disruption to your live accounting or ERP." data-fr="Vérification en lecture seule d'abord. Zéro perturbation sur votre comptabilité ou ERP en production.">Read-only verification first. Zero disruption to your live accounting or ERP.</p>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-num" data-en="Days 1–2  •  Read-Only Audit" data-fr="Jours 1–2  •  Audit Lecture Seule">Days 1–2  •  Read-Only Audit</div>
+          <h3 data-en="Map Your Exact Discrepancies" data-fr="Cartographie de Vos Écarts Réels">Map Your Exact Discrepancies</h3>
+          <p data-en="We inspect a sample CSV payout export or PDF invoice batch in a sandbox—zero live bank credentials requested—and lock exact tie-out rules." data-fr="Nous analysons un échantillon CSV ou un lot de factures PDF en bac à sable—aucun accès bancaire requis—et validons les règles de pointage.">We inspect a sample CSV payout export or PDF invoice batch in a sandbox—zero live bank credentials requested—and lock exact tie-out rules.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num" data-en="Days 3–5  •  Shadow Pipeline" data-fr="Jours 3–5  •  Pipeline en Miroir">Days 3–5  •  Shadow Pipeline</div>
+          <h3 data-en="Build &amp; Parallel Shadow Run" data-fr="Construction &amp; Pointage en Miroir">Build &amp; Parallel Shadow Run</h3>
+          <p data-en="We deploy an idempotent pipeline with exception queuing and run it in parallel against your last month-end close until every cent ties out." data-fr="Nous déployons un pipeline fiable avec file d'exceptions et le testons en parallèle sur votre dernière clôture jusqu'à l'accord exact au centime.">We deploy an idempotent pipeline with exception queuing and run it in parallel against your last month-end close until every cent ties out.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num" data-en="Days 6–7  •  Live Handover" data-fr="Jours 6–7  •  Mise en Production">Days 6–7  •  Live Handover</div>
+          <h3 data-en="100% Ownership &amp; Audit Logs" data-fr="100 % Propriétaire &amp; Journaux d'Audit">100% Ownership &amp; Audit Logs</h3>
+          <p data-en="Full handover on your infrastructure with automated alerts, documentation, and zero vendor lock-in. Typical payback within 60 to 90 days." data-fr="Livraison complète sur votre infrastructure avec alertes automatiques, documentation et zéro dépendance. Retour sur investissement typique en 60–90 jours.">Full handover on your infrastructure with automated alerts, documentation, and zero vendor lock-in. Typical payback within 60 to 90 days.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="funnel-section">
+      <h2 class="section-title" data-en="Two Clear Engagement Paths (Fixed Scope)" data-fr="Deux Options Claires au Forfait Cadré">Two Clear Engagement Paths (Fixed Scope)</h2>
+      <p class="section-sub" data-en="Transparent pricing in EUR (€). No hourly billing, no bloated retainers." data-fr="Tarification transparente en EUR (€). Aucune facturation à l'heure, aucun abonnement superflu.">Transparent pricing in EUR (€). No hourly billing, no bloated retainers.</p>
+      <div class="options-grid">
+        <article class="opt-card opt-a">
+          <span class="opt-badge" data-en="Option A  •  Fastest Proof" data-fr="Option A  •  Preuve Rapide">Option A  •  Fastest Proof</span>
+          <h3 data-en="7-Day Live Pilot (Single Workflow)" data-fr="Pilote Live 7 Jours (1 Flux Prioritaire)">7-Day Live Pilot (Single Workflow)</h3>
+          <div class="opt-price" data-en="€1,500 – €2,500 fixed" data-fr="1 500 € – 2 500 € forfait">€1,500 – €2,500 fixed</div>
+          <ul>
+            <li data-en="One core stream automated end to end (e.g., Stripe → Xero/Pennylane or PDF → ERP)" data-fr="Un flux critique automatisé de bout en bout (ex. Stripe → Pennylane ou PDF → ERP)">One core stream automated end to end (e.g., Stripe → Xero/Pennylane or PDF → ERP)</li>
+            <li data-en="Shadow tie-out proof before live cutover" data-fr="Preuve de pointage en miroir avant bascule réelle">Shadow tie-out proof before live cutover</li>
+            <li data-en="Exception queue &amp; audit log included" data-fr="File d'exceptions et journal d'audit inclus">Exception queue &amp; audit log included</li>
+          </ul>
+        </article>
+        <article class="opt-card opt-b">
+          <span class="opt-badge" data-en="Option B  •  Full Scale" data-fr="Option B  •  Système Complet">Option B  •  Full Scale</span>
+          <h3 data-en="Full End-to-End Operations System" data-fr="Système d'Opérations Complet">Full End-to-End Operations System</h3>
+          <div class="opt-price" data-en="€3,000 – €10,000 fixed" data-fr="3 000 € – 10 000 € forfait">€3,000 – €10,000 fixed</div>
+          <ul>
+            <li data-en="Multi-gateway reconciliation + AI PDF extraction + multi-site KPI or AI Voice" data-fr="Rapprochement multi-flux + extraction PDF IA + KPI multi-sites ou standard vocal IA">Multi-gateway reconciliation + AI PDF extraction + multi-site KPI or AI Voice</li>
+            <li data-en="White-label architecture available for accounting firms (pure technical engineering)" data-fr="Architecture marque blanche pour cabinets comptables (ingénierie technique pure)">White-label architecture available for accounting firms (pure technical engineering)</li>
+            <li data-en="Optional monitoring &amp; SLA retainer (€500–€1,500/mo)" data-fr="Maintenance et SLA optionnels (500 € – 1 500 €/mois)">Optional monitoring &amp; SLA retainer (€500–€1,500/mo)</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta-box">
+      <h2 data-en="Request Your Free 15-Minute Technical Workflow Audit" data-fr="Demandez Votre Audit Technique Gratuit de 15 Minutes">Request Your Free 15-Minute Technical Workflow Audit</h2>
+      <p data-en="Send a quick 2-line note with the workflow slowing your team down. You will get a direct technical reply with two time slots—no generic pitch." data-fr="Envoyez deux lignes sur le flux qui ralentit votre équipe. Vous recevrez une réponse technique directe avec deux créneaux—sans discours commercial générique.">Send a quick 2-line note with the workflow slowing your team down. You will get a direct technical reply with two time slots—no generic pitch.</p>
+      <a id="cta-mailto" class="btn-primary" href="mailto:hello@ahl-automation.eu?subject=15-Min%20Technical%20Workflow%20Audit%20Request&amp;body=Hi%2C%0A%0AI%20watched%20the%2045-second%20walkthrough.%20Here%20is%20the%20workflow%20we%20want%20to%20review%3A%0A-%20Stack%20(e.g.%20Stripe%2FShopify%2FPennylane%2FXero%2FERP)%3A%20%0A-%20Two%20times%20that%20work%20for%20a%2015-min%20call%3A%20" data-en="Request 15-Min Audit →" data-fr="Demander l'Audit de 15 Min →">Request 15-Min Audit →</a>
+      <div class="cta-note" data-en="Direct email: hello@ahl-automation.eu  •  We provide technical systems engineering only (not licensed accounting or legal advice)." data-fr="Email direct : hello@ahl-automation.eu  •  Prestation d'ingénierie technique uniquement (nous ne sommes pas un cabinet d'expertise comptable).">Direct email: hello@ahl-automation.eu  •  We provide technical systems engineering only (not licensed accounting or legal advice).</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 AHL Automation Studio. All rights reserved.</span>
+        <span>EN / FR  •  EUR (€)  •  Fixed-Scope B2B Engineering</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btnEn = document.getElementById("btn-en");
+      const btnFr = document.getElementById("btn-fr");
+      const nodes = document.querySelectorAll("[data-en][data-fr]");
+      const vid = document.getElementById("explainer-video");
+      const src = document.getElementById("explainer-src");
+      const cta = document.getElementById("cta-mailto");
+
+      const mailtoEn = "mailto:hello@ahl-automation.eu?subject=15-Min%20Technical%20Workflow%20Audit%20Request&body=Hi%2C%0A%0AI%20watched%20the%2045-second%20walkthrough.%20Here%20is%20the%20workflow%20we%20want%20to%20review%3A%0A-%20Stack%20(Stripe%2FShopify%2FPennylane%2FXero%2FERP)%3A%20%0A-%20Two%20times%20that%20work%3A%20";
+      const mailtoFr = "mailto:hello@ahl-automation.eu?subject=Demande%20d%27Audit%20Technique%2015%20Minutes&body=Bonjour%2C%0A%0AJ%27ai%20vu%20la%20vid%C3%A9o%20de%2045%20secondes.%20Voici%20le%20flux%20que%20nous%20souhaitons%20examiner%20%3A%0A-%20Outils%20(Stripe%2FShopify%2FPennylane%2FSage%2FERP)%20%3A%20%0A-%20Deux%20cr%C3%A9neaux%20possibles%20%3A%20";
+
+      function setLang(lang) {
+        document.documentElement.lang = lang;
+        nodes.forEach(function (el) {
+          el.textContent = el.getAttribute("data-" + lang);
+        });
+        btnEn.classList.toggle("active", lang === "en");
+        btnFr.classList.toggle("active", lang === "fr");
+        const targetSrc = lang === "fr"
+          ? "videos/ahl_studio_explainer_fr_45s.mp4"
+          : "videos/ahl_studio_explainer_en_45s.mp4";
+        if (src.getAttribute("src") !== targetSrc) {
+          src.setAttribute("src", targetSrc);
+          vid.load();
+        }
+        cta.setAttribute("href", lang === "fr" ? mailtoFr : mailtoEn);
+      }
+
+      btnEn.addEventListener("click", function () { setLang("en"); });
+      btnFr.addEventListener("click", function () { setLang("fr"); });
+      if (window.location.hash === "#fr") { setLang("fr"); }
+    })();
+  </script>
+</body>
+</html>
